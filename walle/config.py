@@ -11,5 +11,5 @@ class WalleConfig:
     # G_SCALE si vert trop dominant, B_SCALE si bleu trop faible.
     # Ajustables via variables d'environnement sur le Raspberry Pi.
     R_SCALE = float(os.environ.get("WALLE_R_SCALE", 1.0))
-    G_SCALE = float(os.environ.get("WALLE_G_SCALE", 0.5))
-    B_SCALE = float(os.environ.get("WALLE_B_SCALE", 0.8))
+    G_SCALE = float(os.environ.get("WALLE_G_SCALE", 0.25))
+    B_SCALE = float(os.environ.get("WALLE_B_SCALE", 0.6))

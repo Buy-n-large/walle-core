@@ -18,7 +18,10 @@ class WalleSerial:
         return self._ser.readline().decode().strip()
 
     def led(self, r, g, b):
-        """Allume la LED RGB. Valeurs 0-255."""
+        """Allume la LED RGB. Valeurs 0-255. Calibration par canal appliquée."""
+        r = min(255, int(r * WalleConfig.R_SCALE))
+        g = min(255, int(g * WalleConfig.G_SCALE))
+        b = min(255, int(b * WalleConfig.B_SCALE))
         self._send(f"LED {r} {g} {b}")
         return self._read()
 
